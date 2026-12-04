@@ -120,8 +120,9 @@ Each needs a plan before execution. Full evidence in
   let-chains) while `rust-version` still said 1.83. Verified on toolchains
   (1.88 builds, 1.87 does not) and declared. CI still runs only `@stable`, so a
   pinned-MSRV job remains the follow-up that would have caught this. The
-  v0.1.5 tag was first cut on 2026-11-25 but never pushed or published, so the
-  #28 upgrade shipped inside 0.1.5 rather than as a 0.1.6. #28's panic did not
+  v0.1.5 tag was first pushed on 2026-11-25 but never published to crates.io
+  or as a GitHub Release, so the #28 upgrade shipped inside 0.1.5 rather than
+  as a 0.1.6, and the tag was moved to the merge of #29. #28's panic did not
   reproduce on 0.11.0 (1.2M random malformed documents through `scraper`,
   120k through `Readability::parse`); the upgrade closes it on the upstream fix
   and its tests.
