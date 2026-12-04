@@ -2,9 +2,9 @@
 
 All notable changes to **readabilityrs** are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Each release section below is what ships as the GitHub Release notes.
 
-## [0.1.5] - 2026-11-25
+## [0.1.5] - 2026-12-04
 
-A performance and dependency release. Large pages with many `<link>`, `<input>` or `<embed>` tags no longer take time quadratic in their size, and the HTML parsing stack moves to current `scraper`, `ego-tree` and `v_htmlescape`.
+A performance and dependency release. Large pages with many `<link>`, `<input>` or `<embed>` tags no longer take time quadratic in their size, and the HTML parsing stack moves to current `scraper`, `ego-tree` and `v_htmlescape`, including the `ego-tree` fix for a tree corruption that could panic while parsing malformed HTML.
 
 The minimum supported Rust version is now **1.88**, because the upgraded dependencies require it. See the upgrade notes at the end of this section.
 
@@ -18,8 +18,9 @@ The minimum supported Rust version is now **1.88**, because the upgraded depende
 
 ### Dependencies and MSRV
 
-- **Upgraded `scraper` to 0.27, `ego-tree` to 0.11 and `v_htmlescape` to 0.17**, so a project that also depends on current `scraper` builds a single copy of the parser stack instead of two. Contributed by [gzsombor](https://github.com/gzsombor) in [#26](https://github.com/theiskaa/readabilityrs/pull/26).
-- **Raised the minimum supported Rust version to 1.88**: `scraper` 0.27 uses let-chains, stabilized in 1.88, and it, `v_htmlescape` 0.17 and `cssparser-macros` 0.7 are edition 2024 crates. `rust-version` still said 1.83 after the upgrade, so a 1.83 to 1.87 toolchain failed inside a dependency instead of getting a clear error from Cargo. The new floor is checked on real toolchains: 1.88 builds the crate, 1.87 does not.
+- **Upgraded `scraper` to 0.29, `ego-tree` to 0.11.1 and `v_htmlescape` to 0.17**, so a project that also depends on current `scraper` builds a single copy of the parser stack instead of two. The move to `scraper` 0.27 was contributed by [gzsombor](https://github.com/gzsombor) in [#26](https://github.com/theiskaa/readabilityrs/pull/26).
+- **`ego-tree` 0.11.1 is now the minimum**: `ego-tree` 0.11.0 and earlier could link a node into a loop when it was moved next to a sibling it was already beside, which corrupts the tree and can panic. `scraper` moves nodes this way while it repairs malformed HTML. The requirement now names 0.11.1, so a build can no longer resolve the affected release. Requested by [Lama-Thematique](https://github.com/Lama-Thematique) in [#28](https://github.com/theiskaa/readabilityrs/issues/28).
+- **Raised the minimum supported Rust version to 1.88**: `scraper` uses let-chains, stabilized in 1.88, and it, `v_htmlescape` 0.17 and `cssparser-macros` 0.7 are edition 2024 crates. `rust-version` still said 1.83 after the upgrade, so a 1.83 to 1.87 toolchain failed inside a dependency instead of getting a clear error from Cargo. The new floor is checked on real toolchains: 1.88 builds the crate, 1.87 does not.
 
 ### Testing and CI
 
@@ -28,7 +29,7 @@ The minimum supported Rust version is now **1.88**, because the upgraded depende
 **Upgrade notes**
 
 - **Rust 1.88 or later is required.** A project using Cargo's MSRV-aware resolver (the default with `resolver = "3"`, which edition 2024 implies) and declaring a lower `rust-version` stays on 0.1.4 instead of selecting this release.
-- **`scraper` types in the public API changed version.** `markdown::converter::convert` takes a `scraper::Html`, and the `markdown::rules::tables` helpers take an `ElementRef`. Callers of those functions must use `scraper` 0.27. The main API (`Readability`, `Article`, `html_to_markdown`, `is_probably_readerable`) takes and returns only strings and crate-owned types, so it is unaffected.
+- **`scraper` types in the public API changed version.** `markdown::converter::convert` takes a `scraper::Html`, and the `markdown::rules::tables` helpers take an `ElementRef`. Callers of those functions must use `scraper` 0.29. The main API (`Readability`, `Article`, `html_to_markdown`, `is_probably_readerable`) takes and returns only strings and crate-owned types, so it is unaffected.
 
 ## [0.1.4] - 2026-08-10
 

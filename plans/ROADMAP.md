@@ -111,14 +111,20 @@ Each needs a plan before execution. Full evidence in
 
 ## Changelog
 
-- **2026-11-25** — Released **v0.1.5**: PR #26 (scraper 0.27 / ego-tree
-  0.11 / v_htmlescape 0.17) and PR #27 (void-element regexes, which fixed a
+- **2026-12-04** — Released **v0.1.5**: PR #26 (scraper 0.27 / ego-tree
+  0.11 / v_htmlescape 0.17, then raised to scraper 0.29 / ego-tree 0.11.1 for
+  issue #28, whose 0.11.1 fixes a sibling-insert loop) and PR #27 (void-element regexes, which fixed a
   quadratic slowdown and closed the planted-`</input>` finding). Before
   tagging: main's CI was red on clippy 1.100 `needless_bool` (5 sites, fixed),
   and #26 had silently raised the real MSRV to **1.88** (scraper uses
   let-chains) while `rust-version` still said 1.83. Verified on toolchains
   (1.88 builds, 1.87 does not) and declared. CI still runs only `@stable`, so a
-  pinned-MSRV job remains the follow-up that would have caught this.
+  pinned-MSRV job remains the follow-up that would have caught this. The
+  v0.1.5 tag was first cut on 2026-11-25 but never pushed or published, so the
+  #28 upgrade shipped inside 0.1.5 rather than as a 0.1.6. #28's panic did not
+  reproduce on 0.11.0 (1.2M random malformed documents through `scraper`,
+  120k through `Readability::parse`); the upgrade closes it on the upstream fix
+  and its tests.
 
 - **2026-08-10** — Released **v0.1.4**, the first release since 0.1.3 and the
   one carrying plans 001–025. The CHANGELOG's `[Unreleased]` section was missing
